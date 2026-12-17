@@ -1,17 +1,43 @@
-### Hi there 👋
+### Hi, I'm Alaa 👋
 
-As a Flutter developer, I possess a keen interest in constructing cross-platform mobile applications. My expertise lies in delivering software products of the utmost quality and scalability to end users, complete with user-friendly interfaces.
+I'm a software engineer working on **memory for LLM agents**: what an agent should remember, when it should see it again, and how to tell whether it helped.
 
-### Languages & technologies
+### What I work on
 
+- **Agent memory:** turning an agent's steps into small, structured, append-only records, and recalling the right ones within a token budget.
+- **RAG:** the full path from documents to cited answers, with design choices checked by evaluations.
+- **Context engineering:** token budgets, context windows, and deciding what stays in the prompt.
+- **Agent harnesses:** action loops, tool use, sandboxed runs in Docker, and failure handling.
+- **Evaluation:** controlled comparisons and reproducible runs, so a result comes from the change and not from the setup.
 
+### RAG: a real estate assistant
 
-<div>
-  
-<img src="https://user-images.githubusercontent.com/32240376/229898051-90ea5815-89ea-4d5a-9bd0-82abc322de82.png" width="90" height="90">
+Built from scratch and running on local models. It answers questions in English and Arabic about apartments, land, employees and contracts, using fictional data.
 
-<img src="https://user-images.githubusercontent.com/32240376/229898950-951ffba9-c285-4d96-aff2-4748a8d2ad16.png" width="130" height="90">
+- **Ingestion:** chunks split by section, each with a header that keeps its context, embedded and stored in Chroma.
+- **Retrieval:** vector search, with metadata filters that an LLM extracts from list questions. Multi-hop questions get a second search.
+- **Conversation:** follow-up questions are rewritten so they can be searched on their own.
+- **Answers:** based only on the retrieved chunks, with the source documents cited, and "I don't know" when the answer is missing.
+- **Evaluation:** MRR, nDCG and coverage for retrieval, and an LLM judge for answers, averaged over several runs.
 
-<img src="https://user-images.githubusercontent.com/32240376/229899795-f4850b66-fec2-4ee4-a62a-a66ea1d391e5.png" width="100" height="90">
+### Public projects
 
-</div>
+| Project | Question |
+| --- | --- |
+| [tokenomics-replication](https://github.com/alaaalzibda/tokenomics-replication) | How much of a multi-agent system's input is context it already sent? |
+| [slm-cost-vs-capability](https://github.com/alaaalzibda/slm-cost-vs-capability) | Does a cheaper prompt produce worse output on small language models? |
+| [flutter-pr-response-latency](https://github.com/alaaalzibda/flutter-pr-response-latency) | Do contributors with several accounts distort models of pull request response time? |
+
+### Tools
+
+Python, LangMem, LangGraph, LangChain, Chroma, Ollama, Pydantic, Gradio, pytest, Docker, GitHub Actions
+
+### Currently studying
+
+[LLM Engineering](https://github.com/ed-donner/llm_engineering) by Ed Donner: LLM APIs, local models and RAG. One of my exercises is [merged in the course repository](https://github.com/ed-donner/llm_engineering/pull/4013).
+
+### Background
+
+5+ years building and shipping mobile apps with Flutter, including one with 2M+ installs.
+
+[LinkedIn](https://www.linkedin.com/in/alaa-alzibda/)
